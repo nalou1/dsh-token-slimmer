@@ -1,7 +1,7 @@
 {
   "name": "@local/dsh-token-slimmer",
   "version": "1.0.0",
-  "description": "Reversibly slims oversized tool outputs by up to 60-80% to cut token spend without losing intelligence.",
+  "description": "可逆地压缩超大工具输出，通常省下 60%-80% token，同时不损失任何信息。",
   "private": true,
   "type": "module",
   "main": "index.js",
