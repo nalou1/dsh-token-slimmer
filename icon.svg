@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#111827"/>
+  <!-- wide block being squeezed down -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <rect x="52" y="56" width="152" height="30" rx="6" fill="#374151"/>
+    <rect x="56" y="104" width="116" height="30" rx="6" fill="#4b5563"/>
+    <rect x="60" y="152" width="72" height="30" rx="6" fill="#60a5fa"/>
+  </g>
+  <text x="128" y="240" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#93c5fd" text-anchor="middle">⌘S</text>
+</svg>

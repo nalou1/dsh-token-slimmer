@@ -1,0 +1,12 @@
+# dsh-token-slimmer — plugin roster entry (consumed by DSH via package.json dsh.bundle.patch)
+#
+# The `dsh plugin add` machinery patches this into the profile's cordis.patch.yml.
+- insert:
+    - id: dsh-token-slimmer
+      name: "@local/dsh-token-slimmer"
+      config:
+        compressEnabled: true
+        dedupeEnabled: true
+        minBytes: 1400
+        minSavingBytes: 500
+        keepRatioMax: 0.72

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Token 瘦身器",
+    "description": "可逆地压缩超大工具输出，通常省下 60%-80% token，同时不损失任何信息。",
+    "detail": "在 tools/post-execute 钩子里把超大的工具结果完整原稿保存到私有会话存储，再给模型一个保留结构骨架的预览。每个被压缩的 id 都能用 save_token_expand 工具逐字节还原，绝不丢失。错误行会原样保留，read/写文件路径不受影响。"
+  }
+}
