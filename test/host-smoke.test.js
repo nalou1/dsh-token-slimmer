@@ -207,3 +207,38 @@ test('statistics tool reports sane counters', async () => {
   assert.ok(s.savedBytes > 0);
   dispose();
 });
+
+test("render contract: render(args, value) — expand restores FULL text, stats renders the object (not the args)", async () => {
+  const tools = makeTools();
+  const spill = makeSpillStore();
+  const { dispose } = boot({ tools, spill });
+  const exec = makeExec({ name: 'gen_render', args: { q: 1 }, callId: 'c8', sessionId: 'sR' });
+
+  // trigger one compression so an id is memorable
+  const out = await tools.dispatchPostExecute(exec, { isError: false }, textDecision(BIG_TEXT));
+  const text = out.content[0].text;
+  assert.ok(text.startsWith('[save-token #'));
+  const id = /\[save-token #([a-z0-9]+)\]/.exec(text)[1];
+
+  // -- expand.render(args, value) must use the VALUE (the restored original),
+  //    not the args ({ id }) — the bug that rendered `[object Object]`.
+  const expand = tools.registered.get('save_token_expand');
+  assert.ok(expand.output && typeof expand.output.render === 'function');
+  const restored = await expand.execute({ id });
+  assert.equal(restored.text, BIG_TEXT);
+  const block = expand.output.render({ id }, restored);
+  assert.equal(block[0].type, 'text');
+  assert.equal(block[0].text, BIG_TEXT, 'render must surface the full original, not String(args)');
+
+  // -- stats.render(args, value) must JSON-stringify the stats object
+  //    (value), not the empty args `{}`.
+  const statsTool = tools.registered.get('token_slimmer_stats');
+  assert.ok(statsTool.output && typeof statsTool.output.render === 'function');
+  const statsValue = await statsTool.execute({});
+  const sBlock = statsTool.output.render({}, statsValue);
+  const parsed = JSON.parse(sBlock[0].text);
+  assert.ok(parsed.compressEnabled !== undefined, 'stats render must carry the config/counters object');
+  assert.ok(typeof parsed.compressed === 'number');
+
+  dispose();
+});

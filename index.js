@@ -276,11 +276,32 @@ export function apply(ctx, config = {}) {
       },
       output: {
         schema: { type: 'object' },
-        render(value) {
-          return [{ type: 'text', text: value.text || String(value) }];
+        // DSH contract: render(args, value). The expanded original lives in
+        // `value` (the tool's canonical return), NOT in `args` (the {id} you
+        // passed in). Using `args` here was the bug that rendered only the
+        // input arguments (`[object Object]` / `String(args)`).
+        render(args, value) {
+          if (value && typeof value.text === 'string') {
+            return [{ type: 'text', text: value.text }];
+          }
+          if (value && typeof value.id === 'string') {
+            return [
+              {
+                type: 'text',
+                text:
+                  `[token-slimmer] id \`${value.id}\` ${value.source === 'miss' ? 'not found (miss)' : 'unavailable'} — ` +
+                  (value.source === 'miss'
+                    ? 'its original has been evicted or this plugin instance restarted. Re-run the tool that produced it if the content is still needed.'
+                    : 'the original text is empty.'),
+              },
+            ];
+          }
+          return [{ type: 'text', text: JSON.stringify(value ?? args, null, 2) }];
         },
       },
-      execute: async ({ id }) => {
+      execute: async (args) => {
+        const id = args && typeof args.id === 'string' ? args.id : undefined;
+        if (!id) return { id: undefined, text: undefined, source: 'no-id' };
         const rec = originals.get(id);
         if (rec) return { id, text: rec.text, source: rec.locator || 'cache' };
         // spill-store fallback by id is attempted when a readText API exists
@@ -303,8 +324,11 @@ export function apply(ctx, config = {}) {
       parameters: { type: 'object', properties: {}, required: [] },
       output: {
         schema: { type: 'object' },
-        render(value) {
-          return [{ type: 'text', text: JSON.stringify(value, null, 2) }];
+        // DSH contract: render(args, value). The stats object is `value`
+        // (the tool's return); `args` is the empty {} input. The bug that
+        // rendered `{}` came from stringifying the args here instead of value.
+        render(args, value) {
+          return [{ type: 'text', text: JSON.stringify(value ?? {}, null, 2) }];
         },
       },
       execute: async () => {
