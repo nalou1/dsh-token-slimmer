@@ -2,6 +2,6 @@
   "meta": {
     "title": "Token Slimmer",
     "description": "Reversibly slims oversized tool outputs by up to 60-80% to cut token spend without losing intelligence.",
-    "detail": "Adds a tools/post-execute hook that spills the full original of oversized tool results to a private session store, then hands the model a structure-preserving preview. Every elided id can be restored byte-for-byte with the save_token_expand tool, so nothing is lost. Error lines survive verbatim and read/write paths stay intact."
+    "detail": "docs/DETAIL.md"
   }
 }

@@ -1,0 +1,1 @@
+![Token Slimmer compresses large tool output into a small elided preview, restorable byte-for-byte](preview.svg)

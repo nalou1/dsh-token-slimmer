@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" fill="#0f172a"/>
+  <!-- Left: oversized original output -->
+  <rect x="36" y="40" width="270" height="220" rx="12" fill="#1e293b"/>
+  <rect x="36" y="40" width="270" height="34" rx="12" fill="#334155"/>
+  <text x="52" y="62" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#e2e8f0">Original tool output</text>
+  <text x="250" y="62" font-family="Arial, sans-serif" font-size="14" fill="#93c5fd" text-anchor="end">48.2 KB</text>
+  <!-- original rows -->
+  <rect x="56" y="92" width="230" height="16" rx="4" fill="#475569"/>
+  <rect x="56" y="118" width="230" height="16" rx="4" fill="#475569"/>
+  <rect x="56" y="144" width="210" height="16" rx="4" fill="#475569"/>
+  <rect x="56" y="170" width="230" height="16" rx="4" fill="#475569"/>
+  <rect x="56" y="196" width="200" height="16" rx="4" fill="#475569"/>
+  <rect x="56" y="222" width="230" height="16" rx="4" fill="#475569"/>
+  <text x="56" y="252" font-family="Arial, sans-serif" font-size="12" fill="#94a3b8">… many more rows …</text>
+
+  <!-- Center: arrow + gate -->
+  <g stroke-linecap="round">
+    <line x1="322" y1="150" x2="368" y2="150" stroke="#60a5fa" stroke-width="8"/>
+    <polygon points="368,142 384,150 368,158" fill="#60a5fa"/>
+  </g>
+  <text x="353" y="130" font-family="Arial, sans-serif" font-size="12" fill="#93c5fd" text-anchor="middle">slim</text>
+  <text x="353" y="180" font-family="Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">never worse</text>
+  <text x="353" y="194" font-family="Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">double gate</text>
+
+  <!-- Right: elided preview -->
+  <rect x="404" y="40" width="200" height="220" rx="12" fill="#1e293b"/>
+  <rect x="404" y="40" width="200" height="34" rx="12" fill="#334155"/>
+  <text x="420" y="62" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#e2e8f0">Elided preview</text>
+  <text x="588" y="62" font-family="Arial, sans-serif" font-size="14" fill="#4ade80" text-anchor="end">11.1 KB</text>
+  <rect x="424" y="92" width="160" height="16" rx="4" fill="#475569"/>
+  <rect x="424" y="118" width="160" height="16" rx="4" fill="#475569"/>
+  <rect x="424" y="144" width="120" height="16" rx="4" fill="#475569"/>
+  <polyline points="424,164 584,164 424,170 584,170 424,176" fill="none" stroke="#64748b" stroke-width="2"/>
+  <rect x="424" y="222" width="160" height="16" rx="4" fill="#475569"/>
+  <text x="504" y="208" font-family="Arial, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">[token-slimmer #1a2b]</text>
+</svg>
