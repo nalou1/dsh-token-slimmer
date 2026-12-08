@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DeepSeek Harness token-slimmer plugin market",
+    "zh": "DeepSeek Harness token-slimmer 插件市场"
+  },
+  "description": {
+    "en": "dsh-token-slimmer — reversible tool-output slimmer for DeepSeek Harness.",
+    "zh": "dsh-token-slimmer —— 可逆的 DeepSeek Harness 工具输出瘦身插件。"
+  },
+  "metadata": {
+    "categories": {
+      "context": {
+        "title": {
+          "en": "Context & efficiency",
+          "zh": "上下文与效率"
+        }
+      }
+    },
+    "labels": {
+      "token-saving": {
+        "title": {
+          "en": "Token saving",
+          "zh": "省 Token"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-token-slimmer",
+      "title": {
+        "en": "Token Slimmer",
+        "zh": "Token 瘦身器"
+      },
+      "description": {
+        "en": "Reversibly slims oversized tool outputs by up to 60-80% to cut token spend without losing intelligence.",
+        "zh": "可逆地压缩超大工具输出，通常省下 60%-80% token，同时不损失任何信息。"
+      },
+      "icon": "https://raw.githubusercontent.com/nalou1/dsh-token-slimmer/main/icon.svg",
+      "author": "nalou1",
+      "homepage": "https://github.com/nalou1/dsh-token-slimmer",
+      "repository": {
+        "url": "https://github.com/nalou1/dsh-token-slimmer"
+      },
+      "metadata": {
+        "category": "context",
+        "keywords": ["token", "slim", "compress", "tools", "efficient"],
+        "labels": ["token-saving"],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.1",
+          "publishTimestamp": 1796698880,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/nalou1/dsh-token-slimmer.git",
+            "commit": "cffa6842161b13e0023e127ab0f2616c1666db87"
+          },
+          "engines": {
+            "dsh": "*"
+          }
+        },
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796600000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/nalou1/dsh-token-slimmer.git",
+            "commit": "457464569ae6dfae2e2557614b28b3d054971cbc"
+          },
+          "engines": {
+            "dsh": "*"
+          }
+        }
+      ]
+    }
+  ]
+}

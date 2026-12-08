@@ -52,6 +52,16 @@ All knobs live in the plugin row and can be overridden at install:
 dsh plugin --profile desktop add link:/path/to/dsh-token-slimmer
 ```
 
+## Install from the DSH plugin market
+
+The repo ships a DSH plugin market index (`market-index.json`, format 1). To make it
+discoverable, host that file at an http(s) URL (e.g. raw.githubusercontent.com or
+GitHub Pages), then add the URL to your DSH plugin market indexes in the **Discover**
+tab of the Plugins page. The index's install target for `dsh-token-slimmer` resolves to
+a commit-pinned git URL:
+
+`git+https://github.com/nalou1/dsh-token-slimmer.git#cffa6842161b13e0023e127ab0f2616c1666db87`
+
 ## License
 
 MIT
