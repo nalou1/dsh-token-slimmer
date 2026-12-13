@@ -1,4 +1,20 @@
-# Token Slimmer（token-slimmer）
+# Token Slimmer (dsh-token-slimmer)
+
+Reversible, lossless tool-output slimmer for DeepSeek Harness (compress + dedupe + expand + stats). It trims oversized tool results so a single output does not eat the context window, without losing any information: the full original is stored and can be restored byte-for-byte with the `save_token_expand` tool.
+
+Listed in [awesome-dsh-plugin](https://awesome-dsh-plugin.com/p/nalou1/dsh-token-slimmer/) under Usage & Billing.
+
+## Install
+
+```bash
+# from npm (once published)
+dsh plugin --profile web add @nalou1/dsh-token-slimmer
+
+# or from GitHub
+dsh plugin --profile web add github:nalou1/dsh-token-slimmer
+```
+
+---
 
 为 DeepSeek Harness 的可逆地裁剪超大工具输出，让模型上下文窗口不必为单个工具结果花掉太多 token —— 而且**绝不丢失任何信息**。
 
