@@ -1,8 +1,23 @@
 {
-  "name": "@local/dsh-token-slimmer",
+  "name": "@nalou1/dsh-token-slimmer",
   "version": "1.0.0",
-  "description": "可逆地压缩超大工具输出，通常省下 60%-80% token，同时不损失任何信息。",
-  "private": true,
+  "description": "Reversible, lossless tool-output slimmer for DeepSeek Harness (compress + dedupe + expand + stats). 可逆地压缩超大工具输出，通常省下 60%-80% token，同时不损失任何信息。",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "token"
+  ],
+  "homepage": "https://github.com/nalou1/dsh-token-slimmer#readme",
+  "bugs": {
+    "url": "https://github.com/nalou1/dsh-token-slimmer/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nalou1/dsh-token-slimmer.git"
+  },
+  "license": "MIT",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -18,12 +33,15 @@
     "cordis.patch.yml",
     "locale",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "README.md"
   ],
   "scripts": {
     "test": "node --test test/"
   },
-  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
