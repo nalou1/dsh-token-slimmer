@@ -8,7 +8,7 @@ Listed in [awesome-dsh-plugin](https://awesome-dsh-plugin.com/p/nalou1/dsh-token
 
 ```bash
 # from npm (once published)
-dsh plugin --profile web add @nalou1/dsh-token-slimmer
+dsh plugin --profile web add @nalou1dev/dsh-token-slimmer
 
 # or from GitHub
 dsh plugin --profile web add github:nalou1/dsh-token-slimmer

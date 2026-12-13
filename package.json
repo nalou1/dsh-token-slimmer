@@ -1,5 +1,5 @@
 {
-  "name": "@nalou1/dsh-token-slimmer",
+  "name": "@nalou1dev/dsh-token-slimmer",
   "version": "1.0.0",
   "description": "Reversible, lossless tool-output slimmer for DeepSeek Harness (compress + dedupe + expand + stats). 可逆地压缩超大工具输出，通常省下 60%-80% token，同时不损失任何信息。",
   "keywords": [
